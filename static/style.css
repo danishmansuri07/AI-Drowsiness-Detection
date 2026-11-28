@@ -1,0 +1,772 @@
+
+/* ==========================================
+   PREMIUM AI DROWSINESS DETECTION DASHBOARD
+========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #070b14;
+    color: #f1f5f9;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   MAIN LAYOUT
+========================================== */
+
+.app-container {
+    display: flex;
+    min-height: 100vh;
+    background: #070b14;
+}
+
+/* ==========================================
+   SIDEBAR
+========================================== */
+
+.sidebar {
+    width: 190px;
+    min-width: 190px;
+    background: #0b1220;
+    border-right: 1px solid #1e293b;
+    padding: 20px 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 5px 20px;
+    border-bottom: 1px solid #1e293b;
+}
+
+.brand-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #0878f9, #00d4ff);
+    border-radius: 11px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    font-weight: 800;
+    color: white;
+    box-shadow: 0 0 18px rgba(0, 170, 255, 0.2);
+}
+
+.brand h2 {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.brand span {
+    font-size: 8px;
+    color: #64748b;
+    letter-spacing: 1.2px;
+    font-weight: 700;
+}
+
+/* Hide unnecessary menu links */
+
+.sidebar-menu {
+    display: none;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    background: #101c2e;
+    border: 1px solid #20334e;
+    border-radius: 10px;
+    padding: 12px 9px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.system-dot {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #22c55e;
+    flex-shrink: 0;
+}
+
+.sidebar-footer strong {
+    font-size: 10px;
+    color: #e2e8f0;
+}
+
+.sidebar-footer p {
+    font-size: 9px;
+    color: #64748b;
+    margin-top: 3px;
+}
+
+/* ==========================================
+   MAIN CONTENT
+========================================== */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 18px 22px 12px;
+}
+
+/* ==========================================
+   TOP HEADER
+========================================== */
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 17px;
+}
+
+.breadcrumb {
+    color: #64748b;
+    font-size: 9px;
+    letter-spacing: 1.4px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.topbar h1 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #f8fafc;
+}
+
+.subtitle {
+    color: #8493a8;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.live-indicator {
+    border: 1px solid #14532d;
+    background: #0c241b;
+    color: #4ade80;
+    border-radius: 20px;
+    padding: 8px 12px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.live-indicator span {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    background: #22c55e;
+    border-radius: 50%;
+    margin-right: 6px;
+    box-shadow: 0 0 8px #22c55e;
+}
+
+/* ==========================================
+   OVERVIEW CARDS
+========================================== */
+
+.overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+}
+
+.overview-card {
+    background: #0d1727;
+    border: 1px solid #1e293b;
+    border-radius: 12px;
+    padding: 15px 17px;
+    transition: 0.3s;
+}
+
+.overview-card:hover {
+    border-color: #2563a6;
+    transform: translateY(-2px);
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #94a3b8;
+    font-size: 10px;
+    font-weight: 500;
+    margin-bottom: 13px;
+}
+
+.card-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+}
+
+.blue {
+    background: #102b4c;
+    color: #38bdf8;
+}
+
+.purple {
+    background: #261c49;
+    color: #a78bfa;
+}
+
+.orange {
+    background: #422a17;
+    color: #fb923c;
+}
+
+.overview-card h2 {
+    color: #f8fafc;
+    font-size: 24px;
+    margin-bottom: 5px;
+}
+
+.overview-card p {
+    color: #64748b;
+    font-size: 10px;
+}
+
+.status-text {
+    font-size: 21px !important;
+}
+
+.status-text.alert {
+    color: #22c55e;
+}
+
+.status-text.drowsy {
+    color: #ef4444;
+}
+
+.status-text.stopped {
+    color: #94a3b8;
+}
+
+.status-text.warning {
+    color: #f59e0b;
+}
+
+/* ==========================================
+   MONITORING GRID
+========================================== */
+
+.monitoring-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(250px, 0.85fr);
+    gap: 17px;
+    align-items: stretch;
+}
+
+/* ==========================================
+   COMMON PANELS
+========================================== */
+
+.panel {
+    background: #0d1727;
+    border: 1px solid #1e293b;
+    border-radius: 13px;
+    padding: 17px;
+}
+
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.panel-header h2 {
+    font-size: 14px;
+    color: #f1f5f9;
+    margin-bottom: 5px;
+}
+
+.panel-header p {
+    font-size: 10px;
+    color: #64748b;
+}
+
+.camera-label {
+    background: #142a43;
+    color: #38bdf8;
+    border: 1px solid #1e4972;
+    padding: 5px 9px;
+    border-radius: 5px;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* ==========================================
+   CAMERA PANEL
+========================================== */
+
+.camera-panel {
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    padding: 17px;
+}
+
+/* Square Camera Window */
+
+.camera-container {
+    width: min(100%, 540px) !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    min-height: 0 !important;
+    flex: none;
+    margin: 0 auto;
+
+    background: #050a12;
+    border: 1px solid #263c57;
+    border-radius: 10px;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+/* Complete camera frame without cropping */
+
+.camera-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    display: block;
+}
+
+/* Camera Offline Screen */
+
+.camera-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: #080f1d;
+    text-align: center;
+    padding: 15px;
+}
+
+.camera-placeholder-icon {
+    width: 58px;
+    height: 58px;
+    border: 1px solid #244565;
+    background: #10243c;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    color: #38bdf8;
+    margin-bottom: 13px;
+}
+
+.camera-placeholder h3 {
+    color: #cbd5e1;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.camera-placeholder p {
+    color: #64748b;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   CAMERA CONTROLS
+========================================== */
+
+.camera-controls {
+    display: flex;
+    gap: 11px;
+    margin-top: 15px;
+}
+
+.camera-controls button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.camera-controls button span {
+    margin-right: 5px;
+}
+
+.start-btn {
+    background: linear-gradient(135deg, #059669, #10b981);
+}
+
+.start-btn:hover {
+    background: #047857;
+    transform: translateY(-2px);
+}
+
+.stop-btn {
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+}
+
+.stop-btn:hover {
+    background: #b91c1c;
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   SYSTEM MESSAGE
+========================================== */
+
+.camera-message {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #101d30;
+    border: 1px solid #20334e;
+    padding: 10px 11px;
+    border-radius: 7px;
+    margin-top: 12px;
+}
+
+.message-dot {
+    width: 7px;
+    height: 7px;
+    background: #64748b;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.camera-message p {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+/* ==========================================
+   RIGHT SIDE PANELS
+========================================== */
+
+.right-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Driver Condition */
+
+.condition-display {
+    text-align: center;
+    padding: 10px 5px 15px;
+}
+
+.condition-circle {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: #14263e;
+    border: 2px solid #334155;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 13px;
+    font-size: 30px;
+    color: #94a3b8;
+}
+
+.alert-circle {
+    background: #0c3025;
+    border-color: #16a34a;
+    color: #4ade80;
+    box-shadow: 0 0 20px rgba(34, 197, 94, 0.12);
+}
+
+.drowsy-circle {
+    background: #3b151b;
+    border-color: #dc2626;
+    color: #f87171;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.12);
+}
+
+.warning-circle {
+    background: #3b2a12;
+    border-color: #d97706;
+    color: #fbbf24;
+}
+
+.condition-display h2 {
+    color: #f1f5f9;
+    font-size: 16px;
+    margin-bottom: 8px;
+}
+
+.condition-display p {
+    color: #8292a8;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* System Information */
+
+.system-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #1e293b;
+    font-size: 10px;
+}
+
+.system-row:last-child {
+    border-bottom: none;
+}
+
+.system-row span {
+    color: #94a3b8;
+}
+
+.system-row strong {
+    color: #fbbf24;
+    font-size: 9px;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #1e293b;
+    color: #64748b;
+    font-size: 9px;
+}
+
+/* ==========================================
+   LAPTOP SCREEN OPTIMIZATION
+========================================== */
+
+@media (min-width: 851px) and (max-height: 850px) {
+
+    .main-content {
+        padding-top: 12px;
+        padding-bottom: 8px;
+    }
+
+    .topbar {
+        margin-bottom: 12px;
+    }
+
+    .overview-grid {
+        margin-bottom: 12px;
+    }
+
+    .overview-card {
+        padding: 12px 15px;
+    }
+
+    .camera-container {
+        width: min(100%, 540px) !important;
+        aspect-ratio: 16 / 9 !important;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .condition-circle {
+        width: 65px;
+        height: 65px;
+    }
+
+    .system-row {
+        padding: 10px 0;
+    }
+
+    footer {
+        margin-top: 10px;
+        padding-top: 7px;
+    }
+}
+
+/* ==========================================
+   TABLET RESPONSIVE
+========================================== */
+
+@media (max-width: 850px) {
+
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+
+    .monitoring-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .camera-container {
+        width: min(100%, 400px) !important;
+    }
+
+    .right-panels {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 600px) {
+
+    .main-content {
+        padding: 14px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .topbar h1 {
+        font-size: 19px;
+    }
+
+    .overview-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .right-panels {
+        grid-template-columns: 1fr;
+    }
+
+    .camera-container {
+        width: min(100%, 360px) !important;
+    }
+
+    .camera-controls {
+        flex-direction: column;
+    }
+
+    footer {
+        flex-direction: column;
+    }
+}
+
+
+/* =====================================
+   FIT DASHBOARD TO LAPTOP SCREEN
+===================================== */
+
+@media (min-width: 851px) and (min-height: 700px) {
+
+    html, body {
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .app-container {
+        height: 100vh;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .main-content {
+        height: 100vh;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        padding: 12px 22px 8px;
+    }
+
+    .topbar {
+        margin-bottom: 10px;
+    }
+
+    .overview-grid {
+        margin-bottom: 10px;
+        flex-shrink: 0;
+    }
+
+    .monitoring-grid {
+        flex: 1;
+        min-height: 0;
+        align-items: stretch;
+    }
+
+    .camera-panel {
+        min-height: 0;
+        padding: 14px;
+    }
+
+    .camera-container {
+        width: min(100%, 500px) !important;
+        aspect-ratio: 16 / 9 !important;
+    }
+
+    .camera-controls {
+        margin-top: 10px;
+    }
+
+    .camera-message {
+        margin-top: 8px;
+    }
+
+    .right-panels {
+        gap: 10px;
+    }
+
+    .panel {
+        padding: 14px;
+    }
+
+    .condition-display {
+        padding: 6px 5px 8px;
+    }
+
+    .condition-circle {
+        width: 60px;
+        height: 60px;
+    }
+
+    footer {
+        margin-top: 8px;
+        padding-top: 7px;
+        flex-shrink: 0;
+    }
+}

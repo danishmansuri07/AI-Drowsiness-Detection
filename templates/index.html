@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Drowsiness Detection | Premium Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">AI</div>
+                <div>
+                    <h2>Drowsiness</h2>
+                    <span>SMART MONITORING</span>
+                </div>
+            </div>
+
+            <div class="sidebar-menu">
+
+                <p class="menu-heading">MAIN MENU</p>
+
+                <a href="#" class="menu-item active">
+                    <span>▦</span>
+                    Dashboard
+                </a>
+
+                <a href="#" class="menu-item">
+                    <span>◉</span>
+                    Live Monitoring
+                </a>
+
+                <a href="#" class="menu-item">
+                    <span>▤</span>
+                    Reports
+                </a>
+
+                <p class="menu-heading system-heading">SYSTEM</p>
+
+                <a href="#" class="menu-item">
+                    <span>⚙</span>
+                    Settings
+                </a>
+
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="system-dot"></div>
+                <div>
+                    <strong>System Ready</strong>
+                    <p>AI Engine Initialized</p>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <!-- Top Header -->
+            <header class="topbar">
+
+                <div>
+                    <p class="breadcrumb">MAIN MENU / DASHBOARD</p>
+                    <h1>Face Monitoring Dashboard</h1>
+                    <p class="subtitle">
+                        Real-time AI powered drowsiness detection system
+                    </p>
+                </div>
+
+                <div class="topbar-right">
+                    <div class="live-indicator">
+                        <span></span>
+                        LIVE SYSTEM
+                    </div>
+                </div>
+
+            </header>
+
+
+            <!-- Status Overview -->
+            <section class="overview-grid">
+
+                <div class="overview-card">
+                    <div class="card-top">
+                        <span>Detection Status</span>
+                        <span class="card-icon blue">◉</span>
+                    </div>
+                    <h2 id="status" class="status-text stopped">STOPPED</h2>
+                    <p>Current driver condition</p>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-top">
+                        <span>Eye Aspect Ratio</span>
+                        <span class="card-icon purple">◉</span>
+                    </div>
+                    <h2 id="ear">0.000</h2>
+                    <p>Live EAR measurement</p>
+                </div>
+
+                <div class="overview-card">
+                    <div class="card-top">
+                        <span>Mouth Aspect Ratio</span>
+                        <span class="card-icon orange">◉</span>
+                    </div>
+                    <h2 id="mar">0.000</h2>
+                    <p>Live MAR measurement</p>
+                </div>
+
+               
+
+            </section>
+
+
+            <!-- Main Monitoring Area -->
+            <section class="monitoring-grid">
+
+                <!-- Camera Panel -->
+                <div class="panel camera-panel">
+
+                    <div class="panel-header">
+                        <div>
+                            <h2>Live Camera Monitoring</h2>
+                            <p>Real-time driver face monitoring</p>
+                        </div>
+
+                        <span class="camera-label">WEBCAM</span>
+                    </div>
+
+                    <div class="camera-container" id="camera-container">
+
+                        <img
+                            id="camera-feed"
+                            src=""
+                            alt="Live Camera Feed"
+                            style="display: none;"
+                        >
+
+                        <div id="camera-placeholder" class="camera-placeholder">
+                            <div class="camera-placeholder-icon">◎</div>
+                            <h3>Camera is Offline</h3>
+                            <p>Click Start Detection to begin monitoring</p>
+                        </div>
+
+                    </div>
+
+                    <div class="camera-controls">
+
+                        <button class="start-btn" onclick="startDetection()">
+                            <span>▶</span> Start Detection
+                        </button>
+
+                        <button class="stop-btn" onclick="stopDetection()">
+                            <span>■</span> Stop Detection
+                        </button>
+
+                    </div>
+
+                    <div class="camera-message">
+                        <span class="message-dot"></span>
+                        <p id="message">Detection is currently stopped.</p>
+                    </div>
+
+                </div>
+
+
+                <!-- Right Panel -->
+                <div class="right-panels">
+
+                    <!-- Random Forest Prediction -->
+                    <div class="overview-card random-forest-card">
+
+                        <div class="card-top">
+                            <span>Random Forest Prediction</span>
+                            <span class="card-icon blue">◉</span>
+                        </div>
+
+                        <h2 id="prediction">WAITING</h2>
+                        <p>ML Model Prediction</p>
+
+                    </div>
+                    <!-- Current Status -->
+                    <div class="panel condition-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>Driver Condition</h2>
+                                <p>AI detection result</p>
+                            </div>
+                        </div>
+
+                        <div class="condition-display">
+                            <div class="condition-circle" id="condition-circle">
+                                <span id="condition-icon">◉</span>
+                            </div>
+
+                            <h2 id="condition-title">Waiting</h2>
+
+                            <p id="condition-description">
+                                Start detection to monitor driver condition.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <!-- System Information -->
+                    <div class="panel system-panel">
+
+                        <div class="panel-header">
+                            <div>
+                                <h2>System Information</h2>
+                                <p>Monitoring components</p>
+                            </div>
+                        </div>
+
+                        <div class="system-row">
+                            <span>Face Detection</span>
+                            <strong id="face-status">Inactive</strong>
+                        </div>
+
+                        <div class="system-row">
+                            <span>Eye Monitoring</span>
+                            <strong id="eye-status">Inactive</strong>
+                        </div>
+
+                        <div class="system-row">
+                            <span>Alarm System</span>
+                            <strong id="alarm-status">Inactive</strong>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <footer>
+                <p>AI Drowsiness Detection System</p>
+                <span>Powered by Python, OpenCV & MediaPipe</span>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- JavaScript -->
+    <script>
+
+        const camera = document.getElementById("camera-feed");
+        const cameraContainer = document.getElementById("camera-container");
+        const placeholder = document.getElementById("camera-placeholder");
+
+        let detectionRunning = false;
+
+        // Start Detection
+        function startDetection() {
+
+            if (detectionRunning) return;
+
+            fetch("/start")
+                .then(response => response.json())
+                .then(data => {
+
+                    detectionRunning = true;
+
+                    document.getElementById("message").innerText =
+                        data.message;
+
+                    camera.style.display = "block";
+                    placeholder.style.display = "none";
+
+                    camera.src = "/video_feed";
+
+                    document.getElementById("face-status").innerText = "Active";
+                    document.getElementById("eye-status").innerText = "Active";
+                    document.getElementById("alarm-status").innerText = "Monitoring";
+
+                })
+                .catch(error => {
+
+                    document.getElementById("message").innerText =
+                        "Unable to start detection.";
+
+                    console.error(error);
+
+                });
+
+        }
+
+
+        // Stop Detection
+        function stopDetection() {
+
+            if (!detectionRunning) return;
+
+            fetch("/stop")
+                .then(response => response.json())
+                .then(data => {
+
+                    detectionRunning = false;
+
+                    document.getElementById("message").innerText =
+                        data.message;
+
+                    camera.style.display = "none";
+                    camera.src = "";
+
+                    placeholder.style.display = "flex";
+
+                    document.getElementById("face-status").innerText = "Inactive";
+                    document.getElementById("eye-status").innerText = "Inactive";
+                    document.getElementById("alarm-status").innerText = "Inactive";
+
+                })
+                .catch(error => {
+
+                    document.getElementById("message").innerText =
+                        "Unable to stop detection.";
+
+                    console.error(error);
+
+                });
+
+        }
+
+
+        // Update Dashboard Status
+        function updateStatus() {
+
+            fetch("/status")
+                .then(response => response.json())
+                .then(data => {
+
+                    const status = data.status;
+
+                    document.getElementById("status").innerText = status;
+                    document.getElementById("ear").innerText = data.ear;
+                    document.getElementById("mar").innerText = data.mar;
+                    document.getElementById("prediction").innerText = data.prediction;
+
+                    const statusElement = document.getElementById("status");
+                    const circle = document.getElementById("condition-circle");
+                    const icon = document.getElementById("condition-icon");
+
+                    const title = document.getElementById("condition-title");
+                    const description = document.getElementById("condition-description");
+
+                    statusElement.className = "status-text";
+
+                    if (status === "ALERT") {
+
+                        statusElement.classList.add("alert");
+                        circle.className = "condition-circle alert-circle";
+                        icon.innerText = "✓";
+
+                        title.innerText = "Driver Alert";
+                        description.innerText = "Driver is active and eyes are monitored.";
+
+                    } else if (status === "DROWSY") {
+
+                        statusElement.classList.add("drowsy");
+                        circle.className = "condition-circle drowsy-circle";
+                        icon.innerText = "!";
+
+                        title.innerText = "Drowsiness Detected";
+                        description.innerText = "Driver may be sleepy. Please stay alert.";
+
+                    } else if (status === "NO FACE") {
+
+                        statusElement.classList.add("warning");
+                        circle.className = "condition-circle warning-circle";
+                        icon.innerText = "!";
+
+                        title.innerText = "No Face Detected";
+                        description.innerText = "Please position your face in front of the camera.";
+
+                    } else if (status === "ERROR" || status === "CAMERA ERROR") {
+
+                        statusElement.classList.add("warning");
+                        circle.className = "condition-circle warning-circle";
+                        icon.innerText = "!";
+
+                        title.innerText = "System Error";
+                        description.innerText = "Please check the camera and system.";
+
+                    } else {
+
+                        statusElement.classList.add("stopped");
+                        circle.className = "condition-circle";
+                        icon.innerText = "◉";
+
+                        title.innerText = "Waiting";
+                        description.innerText = "Start detection to monitor driver condition.";
+
+                    }
+
+                })
+                .catch(error => console.error(error));
+
+        }
+
+
+        // Refresh every 500 milliseconds
+        setInterval(updateStatus, 500);
+
+    </script>
+
+</body>
+
+</html>
+
